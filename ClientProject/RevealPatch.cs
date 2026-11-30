@@ -8,18 +8,12 @@ public static class RevealPatch
 {
     private static LosMode? _savedMode;
 
-    private static bool IsInStation()
-    {
-        Submarine sub = Character.Controlled?.Submarine;
-        return Level.Loaded?.Type == LevelData.LevelType.Outpost
-               || sub?.Info?.IsOutpost == true
-               || (sub?.DockedTo.Any(s => s.Info.IsOutpost) ?? false);
-    }
-
     private static void Prefix()
     {
-        if (!IsInStation()) return;
+        if (!Level.IsLoadedOutpost) return;
+        
         _savedMode = GameMain.LightManager.LosMode;
+        
         GameMain.LightManager.LosMode = LosMode.None;
     }
 
